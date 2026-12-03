@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>待办看板 · Todo Board Lite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">▦</span>
+    <div>
+      <h1>待办看板</h1>
+      <p class="sub">三列拖拽 · 优先级排序 · 数据只存在本机</p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<section class="toolbar">
+  <form id="new-form" autocomplete="off">
+    <input id="new-title" type="text" placeholder="要做什么？回车添加" maxlength="120" required>
+    <select id="new-priority" title="优先级">
+      <option value="high">高优先级</option>
+      <option value="medium" selected>中优先级</option>
+      <option value="low">低优先级</option>
+    </select>
+    <input id="new-due" type="date" title="截止日期（可选）">
+    <button type="submit">添加</button>
+  </form>
+  <div class="tools">
+    <input id="search" type="search" placeholder="搜索任务…" maxlength="60">
+    <button id="export" type="button" class="ghost">导出 Markdown</button>
+    <button id="clear-done" type="button" class="ghost danger">清空已完成</button>
+  </div>
+</section>
+
+<main class="board" id="board">
+  <section class="col" data-col="todo">
+    <h2>待办 <span class="count" id="count-todo">0</span></h2>
+    <ul class="list" id="list-todo"></ul>
+  </section>
+  <section class="col" data-col="doing">
+    <h2>进行中 <span class="count" id="count-doing">0</span></h2>
+    <ul class="list" id="list-doing"></ul>
+  </section>
+  <section class="col" data-col="done">
+    <h2>已完成 <span class="count" id="count-done">0</span></h2>
+    <ul class="list" id="list-done"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  纯前端单页，无后端、无追踪、不联网。数据保存在浏览器 localStorage，可随时导出 Markdown。
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
